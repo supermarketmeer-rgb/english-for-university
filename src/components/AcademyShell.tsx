@@ -219,20 +219,20 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
 
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Clean 3-Zone Top Bar Contract */}
-        <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 md:px-8 py-3 flex items-center justify-between gap-8">
-          <div className="flex items-center gap-3 min-w-0">
+        {/* Clean Responsive Top Bar for Mobile, Tablet, iPad & Desktop */}
+        <header className="sticky top-0 z-30 safe-top border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200 min-h-[44px] min-w-[44px]"
+              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors min-h-[44px] min-w-[44px] shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
             <Link
               to="/"
-              className="font-latin text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+              className="font-latin text-xs sm:text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate"
             >
               ENGLISH FOR UNIVERSITY
             </Link>
@@ -271,10 +271,11 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
             </Link>
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton language={language} variant="header" />
             <Link
               to={profile ? '/path' : '/placement'}
-              className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+              className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-3 sm:px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
             >
               {profile
                 ? language === 'ar'
@@ -287,11 +288,11 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
           </div>
         </header>
 
-        <main className="flex-1 px-4 md:px-8 py-6 md:py-8 max-w-6xl w-full mx-auto">
+        <main className="flex-1 px-3 sm:px-4 md:px-8 py-5 sm:py-6 md:py-8 max-w-6xl w-full mx-auto">
           {children}
         </main>
 
-        <footer className="border-t border-slate-200 dark:border-slate-800 px-4 md:px-8 py-5 text-xs text-slate-500 dark:text-slate-400">
+        <footer className="border-t border-slate-200 dark:border-slate-800 px-4 md:px-8 pt-5 pb-24 lg:pb-5 text-xs text-slate-500 dark:text-slate-400">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <span className="font-latin font-semibold text-slate-700 dark:text-slate-300">
@@ -313,6 +314,41 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
           </div>
         </footer>
       </div>
+
+      {/* Mobile, Tablet & iPad Bottom Tab Bar */}
+      <nav
+        aria-label={language === 'ar' ? 'التنقل السريع' : 'Quick Navigation'}
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur"
+      >
+        <div className="grid grid-cols-5 max-w-2xl mx-auto px-1 py-1">
+          {[
+            { to: '/', labelAr: 'الرئيسية', labelEn: 'Home', icon: LayoutDashboard },
+            { to: '/modules', labelAr: 'الوحدات', labelEn: 'Modules', icon: BookOpen },
+            { to: '/tools', labelAr: 'الأدوات', labelEn: 'Tools', icon: Wrench },
+            { to: '/exams', labelAr: 'الاختبارات', labelEn: 'Exams', icon: Globe },
+            { to: '/profile', labelAr: 'حسابي', labelEn: 'Profile', icon: Settings },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 px-1 min-h-[52px] text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'text-blue-700 dark:text-blue-400 font-semibold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                <Icon className="w-5 h-5 shrink-0" />
+                <span className="truncate max-w-full">
+                  {language === 'ar' ? item.labelAr : item.labelEn}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
       <OfflineIndicator language={language} />
     </div>
