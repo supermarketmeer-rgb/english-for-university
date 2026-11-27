@@ -64,9 +64,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         className={buttonClasses}
       >
         <Icon className="w-4 h-4 shrink-0" />
-        <span className={variant === 'header' ? 'hidden sm:inline' : ''}>
-          {label}
-        </span>
+        {variant === 'header' ? (
+          <>
+            <span className="sm:hidden">{language === 'ar' ? 'تثبيت' : 'Install'}</span>
+            <span className="hidden sm:inline">{label}</span>
+          </>
+        ) : (
+          <span>{label}</span>
+        )}
       </button>
 
       {showGuide && (

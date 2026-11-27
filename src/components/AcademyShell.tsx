@@ -102,6 +102,8 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
           </div>
         </div>
 
+        <PWAInstallButton language={language} variant="sidebar" />
+
         <nav className="space-y-1" aria-label="Main Navigation">
           {primaryNav.map((item) => {
             const Icon = item.icon;
@@ -157,7 +159,7 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
         </div>
       </div>
 
-      <div className="border-t border-slate-200 dark:border-slate-800 p-4 space-y-3">
+      <div className="border-t border-slate-200 dark:border-slate-800 p-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -181,10 +183,6 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
             )}
           </button>
         </div>
-
-        <div className="flex justify-center">
-          <PWAInstallButton language={language} />
-        </div>
       </div>
     </div>
   );
@@ -192,7 +190,7 @@ export const AcademyShell: React.FC<{ children: React.ReactNode }> = ({
   return (
     <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-68 shrink-0 border-e border-slate-200 dark:border-slate-800 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-68 shrink-0 border-e border-slate-200 dark:border-slate-800 sticky top-0 h-dvh">
         <SidebarContent />
       </aside>
 
